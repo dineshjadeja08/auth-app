@@ -1,0 +1,11 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="card centered-card">
+    <div class="card-body text-center">
+        <h3 class="card-title mb-4">Welcome to the Dashboard!</h3>
+        <p class="mb-4">You are logged in.</p>
+        <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+    </div>
+</div>
+{% endblock %}
