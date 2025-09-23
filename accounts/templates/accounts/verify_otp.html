@@ -1,0 +1,77 @@
+{% extends 'accounts/base.html' %}
+{% load form_tags %}
+
+{% block title %}Verify OTP{% endblock %}
+
+{% block content %}
+<div class="card centered-card">
+    <div class="card-body">
+        <h3 class="card-title text-center mb-4">Verify OTP</h3>
+        <p class="text-muted text-center mb-4">
+            We've sent a 6-digit OTP to your email address.<br>
+            Please enter it below to continue.
+        </p>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label for="{{ form.otp.id_for_label }}" class="form-label">{{ form.otp.label }}</label>
+                {{ form.otp }}
+                {% if form.otp.errors %}
+                    <div class="text-danger small">
+                        {% for error in form.otp.errors %}
+                            <div>{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                <div class="form-text">Enter the 6-digit code sent to your email</div>
+            </div>
+            
+            <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-primary">Verify OTP</button>
+            </div>
+        </form>
+        
+        <div class="text-center">
+            <p class="mb-2">
+                <small class="text-muted">OTP expires in 10 minutes</small>
+            </p>
+            <p class="mb-2">
+                <a href="{% url 'forgot_password' %}" class="text-decoration-none">Request new OTP</a>
+            </p>
+            <p class="mb-0">
+                <a href="{% url 'login' %}" class="text-decoration-none">Back to Login</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+// Auto-focus on OTP input and format input
+document.addEventListener('DOMContentLoaded', function() {
+    const otpInput = document.getElementById('{{ form.otp.id_for_label }}');
+    if (otpInput) {
+        otpInput.focus();
+        
+        // Only allow digits
+        otpInput.addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+            if (this.value.length > 6) {
+                this.value = this.value.slice(0, 6);
+            }
+        });
+        
+        // Auto-submit when 6 digits entered
+        otpInput.addEventListener('input', function(e) {
+            if (this.value.length === 6) {
+                // Add a small delay to ensure user sees the complete input
+                setTimeout(() => {
+                    this.closest('form').submit();
+                }, 500);
+            }
+        });
+    }
+});
+</script>
+{% endblock %}
